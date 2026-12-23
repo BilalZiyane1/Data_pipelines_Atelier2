@@ -11,6 +11,8 @@ COLUMNS = """batch_id VARCHAR, source VARCHAR, series_id VARCHAR, indicator VARC
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS candidates ({COLUMNS});
+CREATE TABLE IF NOT EXISTS candidates ({COLUMNS});
+CREATE TABLE IF NOT EXISTS clean_observations ({COLUMNS});
 """
 
 def connect():

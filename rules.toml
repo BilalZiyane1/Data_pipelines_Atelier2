@@ -66,3 +66,11 @@ severity = "bloquante"
 where = "indicator IS NOT NULL"
 check = "country_known"
 reason = "pays absent du référentiel des pays"
+
+[[rules]]
+name = "variation_journaliere"
+family = "plage"
+severity = "avertissement"
+where = "indicator LIKE 'FX_%' AND previous_value IS NOT NULL"
+check = "abs(value / previous_value - 1) <= 0.05"
+reason = "cours qui bouge de plus de 5 % depuis la dernière valeur publiée"

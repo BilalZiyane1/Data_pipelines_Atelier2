@@ -24,6 +24,11 @@ CREATE TABLE IF NOT EXISTS corrections_applied (
     batch_id VARCHAR, series_id VARCHAR, period DATE, old_value DOUBLE, new_value DOUBLE,
     reason VARCHAR, author VARCHAR, applied_at TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS staging ({COLUMNS});
+CREATE TABLE IF NOT EXISTS prep_batches (
+    batch_id VARCHAR PRIMARY KEY, source VARCHAR, rows_in INTEGER, rows_ok INTEGER, rows_quarantined INTEGER,
+    warnings INTEGER, reject_rate DOUBLE, status VARCHAR, rules_sha VARCHAR, finished_at TIMESTAMP, message VARCHAR
+);
 """
 
 def connect():

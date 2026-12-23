@@ -3,3 +3,14 @@ warehouse = "../../atelier1_fourni/atelier1/var/warehouse.duckdb"     # la sorti
 
 [output]
 database = "var/clean.duckdb"
+
+[publication]
+max_reject_rate = 0.10       # au-delà de 10 % de lignes en quarantaine, le lot n'est pas publié
+min_volume_ratio = 0.5       # un lot deux fois plus petit que d'habitude n'est pas publié
+max_volume_ratio = 1.5       # ni un lot moitié plus gros que d'habitude, un envoi en double par exemple
+
+[publication.max_age_days]   # fraîcheur : écart maximal entre la période la plus récente du lot et son ingestion
+bam = 4                      # cours quotidiens : au plus un week-end
+hcp_note = 92                # note mensuelle, publiée un à deux mois après le mois décrit
+hcp_cpi = 365                # fichier Excel mis à jour quelques fois par an
+worldbank = 730              # séries annuelles, publiées plus d'un an après l'année

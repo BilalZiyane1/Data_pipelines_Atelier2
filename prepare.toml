@@ -1,0 +1,5 @@
+[input]
+warehouse = "../../atelier1_fourni/atelier1/var/warehouse.duckdb"     # la sortie de l'atelier 1, ouverte en lecture seule
+
+[output]
+database = "var/clean.duckdb"

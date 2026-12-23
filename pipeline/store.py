@@ -13,6 +13,17 @@ SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS candidates ({COLUMNS});
 CREATE TABLE IF NOT EXISTS candidates ({COLUMNS});
 CREATE TABLE IF NOT EXISTS clean_observations ({COLUMNS});
+CREATE TABLE IF NOT EXISTS quarantine (
+    batch_id VARCHAR, source VARCHAR, series_id VARCHAR, period DATE, value DOUBLE, unit VARCHAR,
+    rule VARCHAR, family VARCHAR, reason VARCHAR, quarantined_at TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS warnings (
+    batch_id VARCHAR, series_id VARCHAR, period DATE, value DOUBLE, rule VARCHAR, family VARCHAR
+);
+CREATE TABLE IF NOT EXISTS corrections_applied (
+    batch_id VARCHAR, series_id VARCHAR, period DATE, old_value DOUBLE, new_value DOUBLE,
+    reason VARCHAR, author VARCHAR, applied_at TIMESTAMP
+);
 """
 
 def connect():

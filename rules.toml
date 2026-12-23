@@ -1,5 +1,5 @@
 # Les règles de qualité. Chaque règle dit ce que vérifie une ligne correcte.
-# severity = "bloquante" : la ligne est écartée. "avertissement" : on la garde, on le note.
+# severity = "bloquante" : la ligne part en quarantaine. "avertissement" : on la garde, on le note.
 
 [[rules]]
 name = "valeur_presente"

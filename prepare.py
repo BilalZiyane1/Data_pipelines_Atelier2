@@ -4,7 +4,7 @@ from pipeline.runner import run
 
 def show(r):
     line = (f"{r['batch_id']:<22} {r['rows_in']:>4} lues  {r['rows_ok']:>4} gardées  "
-            f"{r['rows_quarantined']:>3} écartée(s)  {r['warnings']:>3} avertissement(s)  {r['status']}")
+            f"{r['rows_quarantined']:>3} en quarantaine  {r['warnings']:>3} avertissement(s)  {r['status']}")
     print(line)
     if r["message"]:
         print(f"{'':<22} -> {r['message']}")

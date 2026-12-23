@@ -1,0 +1,11 @@
+source,pattern,indicator,country,priority
+bam,FX_(?P<currency>\w+)_MAD,FX_{currency},MAR,1
+bam,BDT_(?P<maturity>[\d-]+),BDT_{maturity},MAR,1
+hcp_cpi,CPI_TOTAL,IPC_ENSEMBLE,MAR,1
+hcp_cpi,CPI_(?P<code>\d+),IPC_{code},MAR,1
+hcp_note,NOTE_DIV_ENSEMBLE,IPC_ENSEMBLE,MAR,2
+hcp_note,NOTE_CITY_ENSEMBLE,IPC_ENSEMBLE,MAR,3
+hcp_note,NOTE_DIV_(?P<code>\d+),IPC_{code},MAR,2
+hcp_note,NOTE_DIV_(?P<code>PRODUITS_\w+),IPC_{code},MAR,2
+hcp_note,NOTE_CITY_(?P<city>\w+),IPC_VILLE_{city},MAR,1
+worldbank,WB_(?P<code>[A-Z.]+)_(?P<country>\w+),WB_{code},{country},1

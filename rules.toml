@@ -1,0 +1,68 @@
+# Les règles de qualité. Chaque règle dit ce que vérifie une ligne correcte.
+# severity = "bloquante" : la ligne est écartée. "avertissement" : on la garde, on le note.
+
+[[rules]]
+name = "valeur_presente"
+family = "complétude"
+severity = "bloquante"
+check = "value IS NOT NULL"
+reason = "valeur absente"
+
+[[rules]]
+name = "taux_positif"
+family = "validité"
+severity = "bloquante"
+where = "series_id LIKE 'FX_%'"
+check = "value > 0"
+reason = "cours de change nul ou négatif"
+
+[[rules]]
+name = "periode_lisible"
+family = "validité"
+severity = "bloquante"
+check = "period IS NOT NULL"
+reason = "période absente ou illisible"
+
+[[rules]]
+name = "cle_unique_dans_lot"
+family = "unicité"
+severity = "bloquante"
+check = "(SELECT count(*) FROM batch AS autre WHERE autre.series_id = batch.series_id AND autre.period = batch.period AND autre.version = batch.version) = 1"
+reason = "même série, même période et même version plusieurs fois dans le lot"
+
+[[rules]]
+name = "periode_passee"
+family = "cohérence"
+severity = "avertissement"
+check = "period <= ingest_date"
+reason = "période postérieure à la date d'ingestion"
+
+[[rules]]
+name = "inflation_plausible"
+family = "plage"
+severity = "avertissement"
+where = "series_id LIKE 'WB_FP.CPI.TOTL.ZG_%'"
+check = "value BETWEEN -5 AND 50"
+reason = "inflation hors de l'intervalle [-5 %, 50 %]"
+
+[[rules]]
+name = "serie_connue"
+family = "validité"
+severity = "bloquante"
+check = "indicator IS NOT NULL"
+reason = "série absente du référentiel des séries"
+
+[[rules]]
+name = "devise_connue"
+family = "validité"
+severity = "bloquante"
+check = "currency_known"
+reason = "devise absente du référentiel des devises"
+
+[[rules]]
+name = "pays_connu"
+family = "validité"
+severity = "bloquante"
+where = "indicator IS NOT NULL"
+check = "country_known"
+reason = "pays absent du référentiel des pays"
